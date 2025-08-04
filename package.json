@@ -1,0 +1,64 @@
+{
+  "name": "prompt-discovery-mcp",
+  "version": "1.0.3",
+  "description": "基于Nacos的动态提示词MCP服务器，支持智能推荐和实时热更新",
+  "main": "build/index.js",
+  "type": "module",
+  "bin": {
+    "prompt-discovery-mcp": "./build/index.js"
+  },
+  "scripts": {
+    "build": "tsc && chmod +x ./build/index.js",
+    "test:nacos": "npx tsx src/services/NacosServiceTest.ts",
+    "test:suggest": "npx tsx src/test-suggest.ts",
+    "start": "npx tsx src/index.ts",
+    "prepublishOnly": "npm run build",
+    "prepublish": "node scripts/prepublish.js"
+  },
+  "files": [
+    "build/index.js",
+    "build/services/NacosService.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mcp",
+    "prompt",
+    "nacos",
+    "ai",
+    "cursor",
+    "model-context-protocol",
+    "dynamic-config",
+    "prompt-management"
+  ],
+  "author": {
+    "name": "PromptDiscovery Team",
+    "email": "support@promptdiscovery.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/promptdiscovery/prompt-discovery-mcp.git"
+  },
+  "homepage": "https://github.com/promptdiscovery/prompt-discovery-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/promptdiscovery/prompt-discovery-mcp/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2",
+    "jest": "^30.0.5"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.4.0",
+    "json5": "^2.2.3",
+    "nacos": "^2.6.0"
+  }
+}

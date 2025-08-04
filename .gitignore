@@ -1,0 +1,7 @@
+build/
+
+# Node-generated files
+node_modules/
+
+.DS_Store
+.cache

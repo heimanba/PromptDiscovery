@@ -1,0 +1,40 @@
+---
+alwaysApply: true
+---
+
+# MCP集成规范
+
+## 服务器配置
+
+- 使用`@modelcontextprotocol/sdk`库创建MCP服务器
+- 服务器名称应设置为"PromptDiscovery"
+- 确保服务器在启动时注册所有必要的工具和处理程序
+
+## 工具注册
+
+- 每个工具应有明确的名称、描述和参数定义
+- 使用Zod模式定义工具参数和返回值类型
+- 工具实现应遵循单一职责原则
+
+## 示例工具定义
+
+```typescript
+server.registerTool({
+  name: "suggestPrompts",
+  description: "根据当前上下文推荐相关提示词",
+  parameters: z.object({
+    context: z.string().describe("当前编码上下文"),
+    limit: z.number().optional().describe("返回结果数量限制")
+  }),
+  handler: async (params) => {
+    // 实现提示词推荐逻辑
+    return { prompts: [...] };
+  }
+});
+```
+
+## 错误处理
+
+- 所有工具处理程序应捕获并妥善处理异常
+- 使用结构化的错误响应格式
+- 记录所有错误，但只向客户端返回必要的错误信息

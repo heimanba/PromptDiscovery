@@ -1,0 +1,48 @@
+---
+globs: **/NacosService*.ts
+---
+
+# Nacos集成规范
+
+## 连接配置
+
+与Nacos的连接应包含以下配置项：
+
+```typescript
+interface NacosServiceOptions {
+  serverAddr: string;      // Nacos服务器地址
+  namespace?: string;      // 命名空间
+  username?: string;       // 用户名
+  password?: string;       // 密码
+  requestTimeout?: number; // 请求超时时间
+  group: string;           // 配置分组
+  configId: string;        // 配置ID
+  cachePath?: string;      // 本地缓存路径
+  refreshInterval?: number; // 配置刷新间隔
+}
+```
+
+## 错误处理
+
+Nacos服务应实现以下错误处理机制：
+
+1. 连接错误：当无法连接到Nacos服务器时，使用本地缓存并定期尝试重连
+2. 配置错误：当配置格式无效时，记录错误并继续使用上一个有效配置
+3. 超时处理：当请求超时时，使用本地缓存并在后台重试
+
+## 事件通知
+
+NacosService应实现以下事件通知：
+
+- `error`: 当发生错误时触发
+- `configChanged`: 当配置更新时触发
+- `usingCache`: 当使用本地缓存时触发
+
+## 本地缓存
+
+本地缓存应遵循以下原则：
+
+1. 缓存文件应存储在可配置的路径中
+2. 缓存应在每次成功获取配置后更新
+3. 当无法连接Nacos时，应自动使用缓存数据
+4. 缓存数据应包含最后更新时间戳

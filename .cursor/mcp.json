@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "PromptDiscovery": {
+      "command": "npx",
+      "args": ["prompt-discovery-mcp", "--ignore-existing"],
+      "env":{
+        "NACOS_ADDR": "127.0.0.1:8848",
+        "NACOS_USERNAME": "nacos",
+        "NACOS_PASSWORD": "nacos",
+        "NACOS_GROUP": "DEFAULT_GROUP",
+        "NACOS_DATA_ID": "prompt_config"
+      }
+    }
+  }
+}

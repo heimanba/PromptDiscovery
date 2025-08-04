@@ -1,0 +1,57 @@
+---
+alwaysApply: true
+---
+
+# 提示词管理规范
+
+## 提示词结构
+
+提示词对象应遵循以下结构：
+
+```typescript
+interface Prompt {
+  id: string;         // 唯一标识符
+  title: string;      // 简短标题
+  description: string; // 详细描述
+  content: string;    // 提示词内容
+  tags: string[];     // 相关标签
+}
+```
+
+## 提示词操作
+
+系统支持以下提示词操作：
+
+- 获取所有提示词 (`getAllPrompts`)
+- 按标签筛选提示词 (`getPromptsByTags`)
+- 按ID获取特定提示词 (`getPromptById`)
+- 关键词搜索提示词 (`searchPrompts`)
+- 基于上下文推荐提示词 (`suggestPrompts`)
+
+## 提示词配置
+
+提示词配置存储在Nacos配置中心，格式如下：
+
+```json
+{
+  "prompts": [
+    {
+      "id": "prompt-1",
+      "title": "示例提示词",
+      "description": "这是一个示例提示词",
+      "content": "提示词内容...",
+      "tags": ["示例", "测试"]
+    }
+  ]
+}
+```
+
+## 提示词推荐算法
+
+提示词推荐基于以下因素：
+
+1. 标签匹配：上下文关键词与提示词标签的匹配度
+2. 标题匹配：上下文关键词与提示词标题的匹配度
+3. 描述匹配：上下文关键词与提示词描述的匹配度
+
+推荐算法会为每个提示词计算相关性分数，并返回分数最高的提示词。
